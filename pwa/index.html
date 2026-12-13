@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LOF雷达">
+<meta name="theme-color" content="#070B14">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="stylesheet" href="./style.css">
+<title>LOF 智能套利雷达 · 双审版</title>
+</head>
+<body>
+<div class="toast" id="toast">已复制</div>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon">AI</div>
+      <div>
+        <div class="brand-title">LOF 智能套利雷达</div>
+        <div class="brand-sub" id="runTime">加载最新行情中...</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="refresh-btn" id="srcBtn" type="button" style="display:none">⚙ 数据源</button>
+      <button class="refresh-btn" id="refreshBtn" type="button">↻ 刷新</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: 终审决策 -->
+  <section class="panel active" id="panel-ai">
+    <div id="staleBanner"></div>
+    <div id="dueBannerHome"></div>
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-num" id="kpiScanned">-</div>
+        <div class="kpi-lbl">活跃 LOF 扫描</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num" id="kpiActionable" style="color:#34D399">-</div>
+        <div class="kpi-lbl">可申购候选</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num" id="kpiRepo" style="color:#FBBF24">-</div>
+        <div class="kpi-lbl">GC001 逆回购</div>
+      </div>
+    </div>
+
+    <div class="hero" id="aiHero">
+      <div class="hero-meta">正在读取双阶段终审报告...</div>
+    </div>
+
+    <div class="sec-title">
+      <span>🌐 全球外盘与期货校准</span>
+      <span class="sec-sub">左右滑动 · A股红涨绿跌</span>
+    </div>
+    <div class="ticker" id="globalTicker"></div>
+
+    <div class="sec-title">
+      <span>🎯 单户重点候选（点代码复制）</span>
+      <span class="sec-sub" id="capMeta">华宝单户模式</span>
+    </div>
+    <div id="verdictNote"></div>
+    <div id="homeActionable"></div>
+  </section>
+
+  <!-- TAB 2: 全市场行情 -->
+  <section class="panel" id="panel-market">
+    <div class="seg" id="marketSeg">
+      <button type="button" class="active" data-filter="all">TOP 20 全榜</button>
+      <button type="button" data-filter="open">仅可申购</button>
+      <button type="button" data-filter="paused">暂停监控池</button>
+    </div>
+    <input class="search-input" id="searchInput" type="search" enterkeyhint="search" autocomplete="off" placeholder="搜索代码或基金名称（如 161226 / 白银 / 纳指）">
+    <div class="list-note" id="marketNote"></div>
+    <div id="marketList"></div>
+  </section>
+
+  <!-- TAB 3: 官方公告 & 可转债 -->
+  <section class="panel" id="panel-ann">
+    <div class="seg" id="annSeg">
+      <button type="button" class="active" data-filter="all">全部异动</button>
+      <button type="button" data-filter="resume">🟢 恢复申购</button>
+      <button type="button" data-filter="alert">🚨 风险提示</button>
+    </div>
+    <div id="annList"></div>
+    <div class="sec-title" style="margin-top:18px;">
+      <span>📅 近期可转债打新与上市</span>
+      <span class="sec-sub">老户 0 元申购</span>
+    </div>
+    <div id="cbList"></div>
+  </section>
+
+  <!-- TAB 4: 单户套利记账本 -->
+  <section class="panel" id="panel-ledger">
+    <div class="ledger-stats">
+      <div class="kpi">
+        <div class="kpi-num" id="lgCount">0</div>
+        <div class="kpi-lbl">已登记笔数</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num" id="lgOpen" style="color:#FBBF24">0</div>
+        <div class="kpi-lbl">待卖出持仓</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num" id="lgProfit" style="color:#34D399">+¥0.0</div>
+        <div class="kpi-lbl">累计实赚</div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="sec-title" style="margin-top:0;">➕ 登记一笔华宝场内申购（自动算到账日）</div>
+      <div class="form-row">
+        <div class="field"><label for="fCode">基金代码</label><input id="fCode" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="如 161226"></div>
+        <div class="field"><label for="fName">基金名称</label><input id="fName" autocomplete="off" placeholder="如 白银基金"></div>
+      </div>
+      <div class="form-hint" id="fHint"></div>
+      <div class="form-row">
+        <div class="field"><label for="fAmt">申购金额 (元)</label><input id="fAmt" type="number" inputmode="decimal" min="0" value="500"></div>
+        <div class="field"><label for="fCycle">到账周期</label>
+          <select id="fCycle">
+            <option value="2">T+2 (国内/商品 LOF)</option>
+            <option value="3">T+3 (QDII 海外 LOF)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="fDate">申购日期</label><input id="fDate" type="date"></div>
+        <div class="field"><label for="fNote">备注（可选）</label><input id="fNote" autocomplete="off" placeholder="如 1折+免5"></div>
+      </div>
+      <button class="primary-btn" id="addBtn" type="button">保存到本机台账</button>
+      <div class="form-foot">到账日已排除周末与 2026 年 A 股休市日；跨年记录会标注“日期待核对”。台账只存在本机浏览器，换手机前请先“复制备份”。</div>
+    </div>
+
+    <div id="ledgerList"></div>
+    <div class="lg-backup">
+      <button class="mini-btn" type="button" data-act="export">📋 复制备份</button>
+      <button class="mini-btn" type="button" data-act="import">📥 导入备份</button>
+    </div>
+  </section>
+</div>
+
+<nav class="tabbar">
+  <div class="tabbar-inner">
+    <button type="button" class="tab active" data-tab="ai"><span class="ico">🧠</span><span>终审</span></button>
+    <button type="button" class="tab" data-tab="market"><span class="ico">📊</span><span>行情</span></button>
+    <button type="button" class="tab" data-tab="ann"><span class="ico">📢</span><span>公告</span></button>
+    <button type="button" class="tab" data-tab="ledger"><span class="ico">📒</span><span>记账</span></button>
+  </div>
+</nav>
+
+<script src="./app.core.js"></script>
+<script src="./app.hero.js"></script>
+<script src="./app.cards.js"></script>
+<script src="./app.market.js"></script>
+<script src="./app.ledger.js"></script>
+<script src="./app.boot.js"></script>
+</body>
+</html>

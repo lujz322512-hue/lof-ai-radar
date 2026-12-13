@@ -1,0 +1,80 @@
+name: LOF 智能套利雷达 7x24 云端双审
+
+on:
+  schedule:
+    # 北京时间 周一至周五 08:50（UTC 00:50）：早盘恢复申购公告抢先巡检
+    - cron: '50 0 * * 1-5'
+    # 北京时间 周一至周五 14:15（UTC 06:15）：提前规避 GitHub Actions 延迟，14:30~14:40 稳出尾盘终审
+    - cron: '15 6 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '运行模式（afternoon 尾盘全扫 / morning 早盘公告巡检）'
+        required: true
+        default: 'afternoon'
+        type: choice
+        options:
+          - afternoon
+          - morning
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  scan-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install requests
+        run: pip install --quiet requests
+
+      - name: Run LOF AI Radar v3.1
+        env:
+          TZ: Asia/Shanghai
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          BOCHA_API_KEY: ${{ secrets.BOCHA_API_KEY }}
+          WXPUSHER_SPT: ${{ secrets.WXPUSHER_SPT }}
+          WXPUSHER_APP_TOKEN: ${{ secrets.WXPUSHER_APP_TOKEN }}
+          WXPUSHER_UID: ${{ secrets.WXPUSHER_UID }}
+          JISILU_COOKIE: ${{ secrets.JISILU_COOKIE }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODE="${{ inputs.mode }}"
+          elif [ "${{ github.event.schedule }}" = "50 0 * * 1-5" ]; then
+            MODE="morning"
+          else
+            MODE="afternoon"
+          fi
+          echo "Running mode: $MODE"
+          if [ "$MODE" = "morning" ]; then
+            python lof_arb_radar.py --mode morning
+          else
+            python lof_arb_radar.py --mode afternoon --min-premium 5.0 --min-turnover 1000000 --capital 500
+          fi
+
+      - name: Commit updated history & PWA data
+        run: |
+          git config user.name "lof-radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/latest.json data/lof_history.json pwa/data/
+          git diff --staged --quiet || git commit -m "chore: update LOF radar data ($(date '+%Y-%m-%d %H:%M'))"
+          git push
+
+      - name: Upload PWA artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./pwa
+
+      - name: Deploy PWA to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
