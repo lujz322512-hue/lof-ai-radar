@@ -2163,7 +2163,369 @@
         "limit": "不限额",
         "turnover_w": 142.5
       }
+    },
+    "2026-12-18": {
+      "501225": {
+        "name": "全球芯片LOF",
+        "est_prem": 19.21,
+        "raw_prem": 27.76,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 1777.3
+      },
+      "161226": {
+        "name": "白银基金",
+        "est_prem": 11.82,
+        "raw_prem": 13.16,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 5846.8
+      },
+      "161130": {
+        "name": "纳指LOF",
+        "est_prem": 8.33,
+        "raw_prem": 11.84,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 2386.9
+      },
+      "161128": {
+        "name": "标普科技",
+        "est_prem": 7.6,
+        "raw_prem": 12.47,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 12395.9
+      },
+      "501046": {
+        "name": "财通福鑫定开混合",
+        "est_prem": 6.97,
+        "raw_prem": 6.97,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 1388.9
+      },
+      "161125": {
+        "name": "标普500",
+        "est_prem": 5.25,
+        "raw_prem": 7.95,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 1369.3
+      },
+      "501018": {
+        "name": "南方原油LOF",
+        "est_prem": 3.15,
+        "raw_prem": 2.68,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 12416.4
+      },
+      "161129": {
+        "name": "原油基金",
+        "est_prem": 2.82,
+        "raw_prem": 2.35,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 9041.6
+      },
+      "160723": {
+        "name": "嘉实原油",
+        "est_prem": 2.75,
+        "raw_prem": 2.28,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 5672.3
+      },
+      "501312": {
+        "name": "海外科技LOF",
+        "est_prem": 1.86,
+        "raw_prem": 5.99,
+        "can_sub": true,
+        "limit": "限 ¥20/日",
+        "turnover_w": 5415.9
+      },
+      "160644": {
+        "name": "互联网QD",
+        "est_prem": 1.8,
+        "raw_prem": 1.8,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 6513.3
+      },
+      "162411": {
+        "name": "华宝油气",
+        "est_prem": 1.73,
+        "raw_prem": 3.91,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 1618.1
+      },
+      "161124": {
+        "name": "香港小盘",
+        "est_prem": 1.65,
+        "raw_prem": 2.06,
+        "can_sub": true,
+        "limit": "限 ¥3000/日",
+        "turnover_w": 266.6
+      },
+      "162719": {
+        "name": "广发石油",
+        "est_prem": 1.47,
+        "raw_prem": 3.64,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 766.1
+      },
+      "161126": {
+        "name": "标普医药",
+        "est_prem": 1.27,
+        "raw_prem": 1.27,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 527.9
+      },
+      "162415": {
+        "name": "美国消费",
+        "est_prem": 1.2,
+        "raw_prem": 1.2,
+        "can_sub": true,
+        "limit": "限 ¥1000/日",
+        "turnover_w": 476.0
+      },
+      "160140": {
+        "name": "美国REIT",
+        "est_prem": 0.66,
+        "raw_prem": 0.66,
+        "can_sub": true,
+        "limit": "不限额",
+        "turnover_w": 496.5
+      },
+      "501025": {
+        "name": "香港银行LOF",
+        "est_prem": 0.55,
+        "raw_prem": 0.96,
+        "can_sub": true,
+        "limit": "不限额",
+        "turnover_w": 6885.9
+      },
+      "161725": {
+        "name": "白酒基金",
+        "est_prem": 0.46,
+        "raw_prem": 0.46,
+        "can_sub": true,
+        "limit": "限 50万/日",
+        "turnover_w": 2062.8
+      },
+      "160416": {
+        "name": "石油基金",
+        "est_prem": 0.38,
+        "raw_prem": 2.53,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 176.6
+      },
+      "501300": {
+        "name": "美元债LOF",
+        "est_prem": 0.26,
+        "raw_prem": -0.14,
+        "can_sub": true,
+        "limit": "限 5000万/日",
+        "turnover_w": 4418.0
+      },
+      "163208": {
+        "name": "诺安油气",
+        "est_prem": 0.09,
+        "raw_prem": 2.23,
+        "can_sub": true,
+        "limit": "不限额",
+        "turnover_w": 121.8
+      },
+      "501096": {
+        "name": "国联安科创LOF",
+        "est_prem": -0.01,
+        "raw_prem": -0.01,
+        "can_sub": true,
+        "limit": "不限额",
+        "turnover_w": 108.5
+      },
+      "160719": {
+        "name": "嘉实黄金",
+        "est_prem": -0.04,
+        "raw_prem": 0.37,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 607.1
+      },
+      "161119": {
+        "name": "易基综债",
+        "est_prem": -0.05,
+        "raw_prem": -0.05,
+        "can_sub": true,
+        "limit": "不限额",
+        "turnover_w": 2475.8
+      },
+      "160632": {
+        "name": "酒LOF",
+        "est_prem": -0.1,
+        "raw_prem": -0.1,
+        "can_sub": true,
+        "limit": "限 20万/日",
+        "turnover_w": 173.9
+      },
+      "161716": {
+        "name": "招商双债",
+        "est_prem": -0.13,
+        "raw_prem": -0.13,
+        "can_sub": true,
+        "limit": "限 500万/日",
+        "turnover_w": 850.3
+      },
+      "161127": {
+        "name": "标普生物",
+        "est_prem": -0.17,
+        "raw_prem": 2.27,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 301.2
+      },
+      "161726": {
+        "name": "生物医药",
+        "est_prem": -0.22,
+        "raw_prem": -0.22,
+        "can_sub": true,
+        "limit": "不限额",
+        "turnover_w": 184.2
+      },
+      "161116": {
+        "name": "易基黄金",
+        "est_prem": -0.31,
+        "raw_prem": 0.1,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 436.3
+      },
+      "163406": {
+        "name": "兴全合润",
+        "est_prem": -0.32,
+        "raw_prem": -0.32,
+        "can_sub": true,
+        "limit": "不限额",
+        "turnover_w": 226.1
+      },
+      "167301": {
+        "name": "保险主题",
+        "est_prem": -0.38,
+        "raw_prem": -0.38,
+        "can_sub": true,
+        "limit": "不限额",
+        "turnover_w": 180.0
+      },
+      "163415": {
+        "name": "兴全模式",
+        "est_prem": -0.39,
+        "raw_prem": -0.39,
+        "can_sub": true,
+        "limit": "不限额",
+        "turnover_w": 141.6
+      },
+      "161024": {
+        "name": "军工",
+        "est_prem": -0.53,
+        "raw_prem": -0.53,
+        "can_sub": true,
+        "limit": "不限额",
+        "turnover_w": 107.9
+      },
+      "164701": {
+        "name": "黄金LOF",
+        "est_prem": -0.56,
+        "raw_prem": -0.14,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 677.7
+      },
+      "161005": {
+        "name": "富国天惠",
+        "est_prem": -0.67,
+        "raw_prem": -0.67,
+        "can_sub": true,
+        "limit": "限 2万/日",
+        "turnover_w": 208.1
+      },
+      "160324": {
+        "name": "华夏磐晟",
+        "est_prem": -0.76,
+        "raw_prem": -0.76,
+        "can_sub": true,
+        "limit": "不限额",
+        "turnover_w": 264.6
+      },
+      "163417": {
+        "name": "兴全合宜",
+        "est_prem": -0.84,
+        "raw_prem": -0.84,
+        "can_sub": true,
+        "limit": "不限额",
+        "turnover_w": 293.5
+      },
+      "164824": {
+        "name": "印度基金",
+        "est_prem": -0.94,
+        "raw_prem": -0.59,
+        "can_sub": true,
+        "limit": "限 50万/日",
+        "turnover_w": 7155.8
+      },
+      "161903": {
+        "name": "万家优选",
+        "est_prem": -1.04,
+        "raw_prem": -1.04,
+        "can_sub": true,
+        "limit": "不限额",
+        "turnover_w": 344.2
+      },
+      "164906": {
+        "name": "中国互联",
+        "est_prem": -1.05,
+        "raw_prem": -0.95,
+        "can_sub": true,
+        "limit": "不限额",
+        "turnover_w": 219.1
+      },
+      "506002": {
+        "name": "易方达科创板",
+        "est_prem": -1.2,
+        "raw_prem": -1.2,
+        "can_sub": false,
+        "limit": "暂停申购",
+        "turnover_w": 158.1
+      },
+      "162703": {
+        "name": "广发小盘",
+        "est_prem": -1.53,
+        "raw_prem": -1.53,
+        "can_sub": true,
+        "limit": "不限额",
+        "turnover_w": 424.2
+      },
+      "168401": {
+        "name": "红土精选",
+        "est_prem": -2.29,
+        "raw_prem": -2.29,
+        "can_sub": true,
+        "limit": "不限额",
+        "turnover_w": 141.1
+      },
+      "501081": {
+        "name": "科创中欧LOF",
+        "est_prem": -2.75,
+        "raw_prem": -2.75,
+        "can_sub": true,
+        "limit": "不限额",
+        "turnover_w": 116.8
+      }
     }
   },
-  "updated_at": "2026-12-17 15:00:25"
+  "updated_at": "2026-12-18 15:02:05"
 }
